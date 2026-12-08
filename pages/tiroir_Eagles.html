@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eagles — Galerie Photos</title>
+<link rel="shortcut icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+    <style>
+:root {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-card: #1f2937;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --accent: #8b5cf6;
+    --accent-hover: #a78bfa;
+    --border: #334155;
+    --overlay: rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #e2e8f0;
+    --bg-card: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --accent: #7c3aed;
+    --accent-hover: #6d28d9;
+    --border: #cbd5e1;
+    --overlay: rgba(0, 0, 0, 0.85);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* --- Navigation --- */
+nav {
+    background: var(--bg-secondary);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 0.5rem;
+}
+
+nav h1 {
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    order: 3;
+}
+
+nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+nav a:hover, nav a.active {
+    color: var(--accent);
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.theme-toggle {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.2s;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+
+.hamburger-btn {
+    display: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 0.4rem 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+}
+.hamburger-btn:hover { border-color: var(--accent); }
+
+/* --- Contenu --- */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.page-title {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* --- Barre de recherche --- */
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 200px;
+    max-width: 420px;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+.search-input::placeholder { color: var(--text-secondary); }
+.search-input:focus { outline: none; border-color: var(--accent); }
+
+.search-count { color: var(--text-secondary); font-size: 0.85rem; }
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    grid-column: 1 / -1;
+}
+
+.image-card.hidden { display: none; }
+
+/* --- Grille tiroirs --- */
+.tiroirs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.tiroir-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.tiroir-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+}
+
+.tiroir-preview {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+.tiroir-card:hover .tiroir-preview { transform: scale(1.04); }
+
+.tiroir-preview-placeholder {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background: var(--bg-primary);
+}
+
+.tiroir-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.tiroir-name { font-size: 1.1rem; font-weight: 600; }
+.tiroir-count { color: var(--text-secondary); font-size: 0.85rem; }
+
+/* --- Grille images --- */
+.images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.image-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.image-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+}
+
+.image-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.image-card:hover img { transform: scale(1.05); }
+
+/* --- Placeholder pour fichiers non-image --- */
+.media-placeholder {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: var(--bg-primary);
+    transition: transform 0.3s;
+}
+.image-card:hover .media-placeholder { transform: scale(1.05); }
+
+/* --- Lecteur audio inline --- */
+.audio-player {
+    padding: 0.75rem;
+    background: var(--bg-primary);
+}
+.audio-player audio {
+    width: 100%;
+    height: 36px;
+}
+
+/* --- Lecteur vidéo inline --- */
+.video-player {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    display: block;
+    background: #000;
+}
+
+/* --- PDF embed dans les cartes --- */
+.pdf-embed {
+    width: 100%;
+    height: 220px;
+    border: none;
+    display: block;
+    background: var(--bg-primary);
+    pointer-events: none;
+}
+
+.image-info { padding: 0.75rem; }
+
+.image-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.image-meta {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+/* --- Lightbox --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--overlay);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.lightbox.active { display: flex; }
+
+.lightbox img, .lightbox video {
+    max-width: 90vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+.lightbox-info {
+    color: white;
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+.lightbox-close:hover { opacity: 1; }
+
+.lightbox-counter {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    background: rgba(0,0,0,0.5);
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.lightbox-download {
+    position: absolute;
+    top: 1rem;
+    left: 1.5rem;
+    color: white;
+    font-size: 1.4rem;
+    text-decoration: none;
+    background: rgba(0,0,0,0.4);
+    border: none;
+    border-radius: 8px;
+    padding: 0.35rem 0.65rem;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    line-height: 1;
+}
+.lightbox-download:hover { opacity: 1; }
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 3rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    padding: 1rem;
+}
+.lightbox-nav:hover { opacity: 1; }
+.lightbox-prev { left: 1rem; }
+.lightbox-next { right: 1rem; }
+
+/* --- Bouton retour en haut --- */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, background 0.2s;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+.scroll-top-btn.visible { opacity: 1; visibility: visible; }
+.scroll-top-btn:hover { background: var(--accent-hover); }
+
+/* --- Admin --- */
+.admin-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 600px;
+    margin: 2rem auto;
+}
+.admin-panel h2 { margin-bottom: 1rem; }
+
+.admin-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.admin-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+.admin-btn:hover { background: var(--accent-hover); }
+
+.tiroirs-list { list-style: none; margin-top: 1rem; }
+.tiroirs-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .hamburger-btn { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border);
+        margin-top: 0.25rem;
+    }
+    .nav-links.open { display: flex; }
+}
+
+@media (max-width: 768px) {
+    .container { padding: 1rem; }
+    .images-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .image-card img { height: 150px; }
+    .media-placeholder { height: 150px; font-size: 3rem; }
+    .video-player { height: 150px; }
+    .pdf-embed { height: 150px; }
+    .lightbox-nav { font-size: 2rem; padding: 0.5rem; }
+}
+</style>
+    
+    
+    
+<!-- Lier le menu social -->
+  <link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+  <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+
+<!-- Lier le fichier JavaScript du menu -->
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+
+<!-- menu social -->              
+  <nav class="social-menu">
+    <ul>
+      <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+      <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+      <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+      <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+      <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+
+    </ul> 
+  </nav>
+    
+    
+</head>
+<body>
+<!-- Le menu sera injecté ici -->
+<header></header>
+    <nav>
+    <h1>📸 Galerie Photos</h1>
+    <div class="nav-right">
+        <button class="hamburger-btn" onclick="toggleHamburger()" title="Menu">☰</button>
+        <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+    </div>
+    <div class="nav-links">
+        <a href="../index.html" class="">🏠 Accueil</a>
+        <a href="tiroir_114_Animaux.html" class="">📁 114_Animaux</a>
+        <a href="tiroir_320_Animals.html" class="">📁 320_Animals</a>
+        <a href="tiroir_Baby Animals 1600-1200.html" class="">📁 Baby Animals 1600-1200</a>
+        <a href="tiroir_Bears1600-1200.html" class="">📁 Bears1600-1200</a>
+        <a href="tiroir_Big Cats1600-1200.html" class="">📁 Big Cats1600-1200</a>
+        <a href="tiroir_Birds - Exotic1600-1200.html" class="">📁 Birds - Exotic1600-1200</a>
+        <a href="tiroir_Birds - Water & Shore1600-1200.html" class="">📁 Birds - Water & Shore1600-1200</a>
+        <a href="tiroir_Birds - Wild & Songbirds1600-1200.html" class="">📁 Birds - Wild & Songbirds1600-1200</a>
+        <a href="tiroir_Butterflies1600-1200.html" class="">📁 Butterflies1600-1200</a>
+        <a href="tiroir_Caribbean.html" class="">📁 Caribbean</a>
+        <a href="tiroir_Cheetahs.html" class="">📁 Cheetahs</a>
+        <a href="tiroir_Eagles.html" class="active">📁 Eagles</a>
+        <a href="tiroir_Elephants.html" class="">📁 Elephants</a>
+        <a href="tiroir_Families.html" class="">📁 Families</a>
+        <a href="tiroir_Foxes.html" class="">📁 Foxes</a>
+        <a href="tiroir_Frogs.html" class="">📁 Frogs</a>
+        <a href="tiroir_Funny.html" class="">📁 Funny</a>
+        <a href="tiroir_Horses.html" class="">📁 Horses</a>
+        <a href="tiroir_Leopards.html" class="">📁 Leopards</a>
+        <a href="tiroir_Lions.html" class="">📁 Lions</a>
+        <a href="tiroir_North American Wildlife.html" class="">📁 North American Wildlife</a>
+        <a href="tiroir_Owls.html" class="">📁 Owls</a>
+        <a href="tiroir_Penguins.html" class="">📁 Penguins</a>
+        <a href="tiroir_Primates.html" class="">📁 Primates</a>
+        <a href="tiroir_Rabbits.html" class="">📁 Rabbits</a>
+        <a href="tiroir_Reptiles.html" class="">📁 Reptiles</a>
+        <a href="tiroir_Seals.html" class="">📁 Seals</a>
+        <a href="tiroir_Small Pets.html" class="">📁 Small Pets</a>
+        <a href="tiroir_Tigers.html" class="">📁 Tigers</a>
+        <a href="tiroir_Turtles.html" class="">📁 Turtles</a>
+        <a href="tiroir_Water Animals.html" class="">📁 Water Animals</a>
+        <a href="tiroir_Wolves.html" class="">📁 Wolves</a>
+        <a href="tiroir_Zebras.html" class="">📁 Zebras</a>
+    </div>
+</nav>
+    <div class="container">
+        
+    <h1 class="page-title">📁 Eagles</h1>
+    <p class="page-subtitle">16 images</p>
+
+    <div class="search-wrapper">
+        <input type="search" id="search-input" class="search-input"
+               placeholder="🔍 Rechercher une image...">
+        <span id="search-count" class="search-count"></span>
+    </div>
+
+    <div class="images-grid">
+        
+        <div class="image-card" onclick="openLightbox(imageData, 0)">
+            <img src="../thumbnails/Eagles/Bald Eagle and Foggy Forest, Mount Rainier National Park_jpg.jpg" alt="Bald Eagle and Foggy Forest, Mount Rainier National Park.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Bald Eagle and Foggy Forest, Mount Rainier National Park.jpg</div>
+                <div class="image-meta">325.1 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 1)">
+            <img src="../thumbnails/Eagles/Bald Eagle in Flight, Alaska_jpg.jpg" alt="Bald Eagle in Flight, Alaska.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Bald Eagle in Flight, Alaska.jpg</div>
+                <div class="image-meta">248.4 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 2)">
+            <img src="../thumbnails/Eagles/Bald Eagles in Falling Snow, Kenai Peninsula, Alaska_jpg.jpg" alt="Bald Eagles in Falling Snow, Kenai Peninsula, Alaska.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Bald Eagles in Falling Snow, Kenai Peninsula, Alaska.jpg</div>
+                <div class="image-meta">368.5 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 3)">
+            <img src="../thumbnails/Eagles/Easy Landing, Alaska_jpg.jpg" alt="Easy Landing, Alaska.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Easy Landing, Alaska.jpg</div>
+                <div class="image-meta">258.6 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 4)">
+            <img src="../thumbnails/Eagles/Flight of Freedom, Bald Eagle, Alaska_jpg.jpg" alt="Flight of Freedom, Bald Eagle, Alaska.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Flight of Freedom, Bald Eagle, Alaska.jpg</div>
+                <div class="image-meta">161.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 5)">
+            <img src="../thumbnails/Eagles/Golden Eagle_jpg.jpg" alt="Golden Eagle.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Golden Eagle.jpg</div>
+                <div class="image-meta">292.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 6)">
+            <img src="../thumbnails/Eagles/Intense Stare, Bald Eagle_jpg.jpg" alt="Intense Stare, Bald Eagle.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Intense Stare, Bald Eagle.jpg</div>
+                <div class="image-meta">202.5 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 7)">
+            <img src="../thumbnails/Eagles/Juvenile Bald Eagle, McNeil River, Alaska_jpg.jpg" alt="Juvenile Bald Eagle, McNeil River, Alaska.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Juvenile Bald Eagle, McNeil River, Alaska.jpg</div>
+                <div class="image-meta">373.0 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 8)">
+            <img src="../thumbnails/Eagles/Mature Bald Eagle Fishing, Homer, Alaska_jpg.jpg" alt="Mature Bald Eagle Fishing, Homer, Alaska.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Mature Bald Eagle Fishing, Homer, Alaska.jpg</div>
+                <div class="image-meta">184.1 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 9)">
+            <img src="../thumbnails/Eagles/Noble Lead, Bald Eagle_jpg.jpg" alt="Noble Lead, Bald Eagle.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Noble Lead, Bald Eagle.jpg</div>
+                <div class="image-meta">312.2 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 10)">
+            <img src="../thumbnails/Eagles/On Freedom's Wings_jpg.jpg" alt="On Freedom's Wings.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">On Freedom's Wings.jpg</div>
+                <div class="image-meta">260.3 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 11)">
+            <img src="../thumbnails/Eagles/Screaming Eagle_jpg.jpg" alt="Screaming Eagle.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Screaming Eagle.jpg</div>
+                <div class="image-meta">119.9 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 12)">
+            <img src="../thumbnails/Eagles/Soaring Liberty_jpg.jpg" alt="Soaring Liberty.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Soaring Liberty.jpg</div>
+                <div class="image-meta">197.0 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 13)">
+            <img src="../thumbnails/Eagles/The Challenge_jpg.jpg" alt="The Challenge.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">The Challenge.jpg</div>
+                <div class="image-meta">406.5 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 14)">
+            <img src="../thumbnails/Eagles/Wild and Free, Bald Eagles_jpg.jpg" alt="Wild and Free, Bald Eagles.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Wild and Free, Bald Eagles.jpg</div>
+                <div class="image-meta">359.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 15)">
+            <img src="../thumbnails/Eagles/Wings Extended, Bald Eagles_jpg.jpg" alt="Wings Extended, Bald Eagles.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Wings Extended, Bald Eagles.jpg</div>
+                <div class="image-meta">234.3 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div id="no-results" class="no-results">Aucune image trouvée. 🔍</div>
+    </div>
+
+    <script>
+        const imageData = [{"src": "../Images/Eagles/Bald Eagle and Foggy Forest, Mount Rainier National Park.jpg", "name": "Bald Eagle and Foggy Forest, Mount Rainier National Park.jpg", "size": "325.1 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Bald Eagle and Foggy Forest, Mount Rainier National Park.jpg"}, {"src": "../Images/Eagles/Bald Eagle in Flight, Alaska.jpg", "name": "Bald Eagle in Flight, Alaska.jpg", "size": "248.4 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Bald Eagle in Flight, Alaska.jpg"}, {"src": "../Images/Eagles/Bald Eagles in Falling Snow, Kenai Peninsula, Alaska.jpg", "name": "Bald Eagles in Falling Snow, Kenai Peninsula, Alaska.jpg", "size": "368.5 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Bald Eagles in Falling Snow, Kenai Peninsula, Alaska.jpg"}, {"src": "../Images/Eagles/Easy Landing, Alaska.jpg", "name": "Easy Landing, Alaska.jpg", "size": "258.6 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Easy Landing, Alaska.jpg"}, {"src": "../Images/Eagles/Flight of Freedom, Bald Eagle, Alaska.jpg", "name": "Flight of Freedom, Bald Eagle, Alaska.jpg", "size": "161.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Flight of Freedom, Bald Eagle, Alaska.jpg"}, {"src": "../Images/Eagles/Golden Eagle.jpg", "name": "Golden Eagle.jpg", "size": "292.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Golden Eagle.jpg"}, {"src": "../Images/Eagles/Intense Stare, Bald Eagle.jpg", "name": "Intense Stare, Bald Eagle.jpg", "size": "202.5 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Intense Stare, Bald Eagle.jpg"}, {"src": "../Images/Eagles/Juvenile Bald Eagle, McNeil River, Alaska.jpg", "name": "Juvenile Bald Eagle, McNeil River, Alaska.jpg", "size": "373.0 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Juvenile Bald Eagle, McNeil River, Alaska.jpg"}, {"src": "../Images/Eagles/Mature Bald Eagle Fishing, Homer, Alaska.jpg", "name": "Mature Bald Eagle Fishing, Homer, Alaska.jpg", "size": "184.1 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Mature Bald Eagle Fishing, Homer, Alaska.jpg"}, {"src": "../Images/Eagles/Noble Lead, Bald Eagle.jpg", "name": "Noble Lead, Bald Eagle.jpg", "size": "312.2 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Noble Lead, Bald Eagle.jpg"}, {"src": "../Images/Eagles/On Freedom's Wings.jpg", "name": "On Freedom's Wings.jpg", "size": "260.3 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/On Freedom's Wings.jpg"}, {"src": "../Images/Eagles/Screaming Eagle.jpg", "name": "Screaming Eagle.jpg", "size": "119.9 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Screaming Eagle.jpg"}, {"src": "../Images/Eagles/Soaring Liberty.jpg", "name": "Soaring Liberty.jpg", "size": "197.0 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Soaring Liberty.jpg"}, {"src": "../Images/Eagles/The Challenge.jpg", "name": "The Challenge.jpg", "size": "406.5 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/The Challenge.jpg"}, {"src": "../Images/Eagles/Wild and Free, Bald Eagles.jpg", "name": "Wild and Free, Bald Eagles.jpg", "size": "359.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Wild and Free, Bald Eagles.jpg"}, {"src": "../Images/Eagles/Wings Extended, Bald Eagles.jpg", "name": "Wings Extended, Bald Eagles.jpg", "size": "234.3 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Eagles/Wings Extended, Bald Eagles.jpg"}];
+    </script>
+    </div>
+    <div id="lightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" title="Fermer">&times;</button>
+    <div id="lb-counter" class="lightbox-counter">1 / 1</div>
+    <a id="lb-download" class="lightbox-download" href="#" download title="Télécharger">&#11015;</a>
+    <button class="lightbox-nav lightbox-prev" onclick="prevImage()" title="Image précédente">&#10094;</button>
+    <img id="lb-img" src="" alt="Image agrandie">
+    <video id="lb-video" controls autoplay style="display:none;max-width:90vw;max-height:80vh;object-fit:contain;border-radius:8px;box-shadow:0 0 40px rgba(0,0,0,0.5)"></video>
+    <audio id="lb-audio" controls style="display:none;margin-top:1rem"></audio>
+    <iframe id="lb-pdf" src="" style="display:none;width:90vw;height:85vh;border:none;border-radius:8px;background:#fff"></iframe>
+    <div id="lb-info" class="lightbox-info"></div>
+    <button class="lightbox-nav lightbox-next" onclick="nextImage()" title="Image suivante">&#10095;</button>
+</div>
+    <button id="scroll-top-btn" class="scroll-top-btn" onclick="scrollToTop()" title="Retour en haut">↑</button>
+    <script>
+// --- Thème sombre/clair ---
+function toggleTheme() {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    document.querySelector('.theme-toggle').textContent = next === 'light' ? '🌙' : '☀️';
+}
+
+(function() {
+    const saved = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+    const btn = document.querySelector('.theme-toggle');
+    if (btn) btn.textContent = saved === 'light' ? '🌙' : '☀️';
+})();
+
+// --- Menu hamburger ---
+function toggleHamburger() {
+    document.querySelector('.nav-links').classList.toggle('open');
+}
+
+// --- Lightbox ---
+let currentImages = [];
+let currentIndex = 0;
+
+function openLightbox(images, index) {
+    currentImages = images;
+    currentIndex = index;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+    var vid = document.getElementById('lb-video');
+    if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+    var aud = document.getElementById('lb-audio');
+    if (aud) { aud.pause(); }
+    var pdf = document.getElementById('lb-pdf');
+    if (pdf) { pdf.src = ''; }
+}
+
+function updateLightbox() {
+    var item = currentImages[currentIndex];
+    var lbImg = document.getElementById('lb-img');
+    var lbVideo = document.getElementById('lb-video');
+    var lbAudio = document.getElementById('lb-audio');
+    var lbPdf = document.getElementById('lb-pdf');
+
+    // Cacher tous les éléments média
+    if (lbImg) lbImg.style.display = 'none';
+    if (lbVideo) { lbVideo.style.display = 'none'; lbVideo.pause(); }
+    if (lbAudio) { lbAudio.style.display = 'none'; lbAudio.pause(); }
+    if (lbPdf) { lbPdf.style.display = 'none'; lbPdf.src = ''; }
+
+    var t = item.type || 'image';
+    if (t === 'video') {
+        if (lbVideo) {
+            lbVideo.src = item.src;
+            lbVideo.style.display = 'block';
+            lbVideo.play();
+        }
+    } else if (t === 'audio') {
+        if (lbAudio) { lbAudio.src = item.src; lbAudio.style.display = 'block'; }
+        if (lbImg) {
+            if (item.cover) {
+                lbImg.src = item.cover;
+            } else {
+                lbImg.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="80">🎵</text></svg>');
+            }
+            lbImg.style.display = 'block';
+        }
+    } else if (t === 'pdf') {
+        if (lbPdf) {
+            lbPdf.src = item.src;
+            lbPdf.style.display = 'block';
+        }
+    } else {
+        if (lbImg) { lbImg.src = item.src; lbImg.style.display = 'block'; }
+    }
+
+    document.getElementById('lb-info').textContent =
+        item.name + ' — ' + item.size + ' — ' + item.dimensions;
+    // Compteur
+    var counter = document.getElementById('lb-counter');
+    if (counter) counter.textContent = (currentIndex + 1) + ' / ' + currentImages.length;
+    // Bouton téléchargement (utiliser download si dispo, sinon src)
+    var dl = document.getElementById('lb-download');
+    if (dl) { dl.href = item.download || item.src; dl.download = item.name; }
+}
+
+function prevImage() {
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    updateLightbox();
+}
+
+function nextImage() {
+    currentIndex = (currentIndex + 1) % currentImages.length;
+    updateLightbox();
+}
+
+// Clavier
+document.addEventListener('keydown', function(e) {
+    const lb = document.getElementById('lightbox');
+    if (!lb || !lb.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') prevImage();
+    if (e.key === 'ArrowRight') nextImage();
+});
+
+// Swipe tactile
+let touchStartX = 0, touchStartY = 0;
+document.addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+}, { passive: true });
+document.addEventListener('touchend', function(e) {
+    const lb = document.getElementById('lightbox');
+    if (!lb || !lb.classList.contains('active')) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+        dx < 0 ? nextImage() : prevImage();
+    }
+}, { passive: true });
+
+// --- Recherche ---
+function initSearch() {
+    const input = document.getElementById('search-input');
+    const countEl = document.getElementById('search-count');
+    const noResults = document.getElementById('no-results');
+    if (!input) return;
+    const cards = Array.from(document.querySelectorAll('.image-card'));
+    input.addEventListener('input', function() {
+        const q = this.value.toLowerCase().trim();
+        let visible = 0;
+        cards.forEach(function(card) {
+            const nameEl = card.querySelector('.image-name');
+            const name = nameEl ? nameEl.textContent.toLowerCase() : '';
+            const show = !q || name.includes(q);
+            card.classList.toggle('hidden', !show);
+            if (show) visible++;
+        });
+        if (countEl) countEl.textContent = q ? visible + ' résultat(s) sur ' + cards.length : '';
+        if (noResults) noResults.style.display = (q && visible === 0) ? 'block' : 'none';
+    });
+}
+document.addEventListener('DOMContentLoaded', initSearch);
+
+// --- Retour en haut ---
+window.addEventListener('scroll', function() {
+    const btn = document.getElementById('scroll-top-btn');
+    if (btn) btn.classList.toggle('visible', window.scrollY > 500);
+});
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// --- Admin ---
+async function sha256(message) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(message);
+    const hash = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function checkAdminAsync() {
+    const input = document.getElementById('admin-pass');
+    if (!input) return;
+    sha256(input.value).then(function(hash) {
+        if (hash === '5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8') {
+            document.getElementById('admin-locked').style.display = 'none';
+            document.getElementById('admin-content').style.display = 'block';
+        } else {
+            alert('Mot de passe incorrect');
+        }
+    });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birds - Wild & Songbirds1600-1200 — Galerie Photos</title>
+<link rel="shortcut icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+    <style>
+:root {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-card: #1f2937;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --accent: #8b5cf6;
+    --accent-hover: #a78bfa;
+    --border: #334155;
+    --overlay: rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #e2e8f0;
+    --bg-card: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --accent: #7c3aed;
+    --accent-hover: #6d28d9;
+    --border: #cbd5e1;
+    --overlay: rgba(0, 0, 0, 0.85);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* --- Navigation --- */
+nav {
+    background: var(--bg-secondary);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 0.5rem;
+}
+
+nav h1 {
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    order: 3;
+}
+
+nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+nav a:hover, nav a.active {
+    color: var(--accent);
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.theme-toggle {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.2s;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+
+.hamburger-btn {
+    display: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 0.4rem 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+}
+.hamburger-btn:hover { border-color: var(--accent); }
+
+/* --- Contenu --- */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.page-title {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* --- Barre de recherche --- */
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 200px;
+    max-width: 420px;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+.search-input::placeholder { color: var(--text-secondary); }
+.search-input:focus { outline: none; border-color: var(--accent); }
+
+.search-count { color: var(--text-secondary); font-size: 0.85rem; }
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    grid-column: 1 / -1;
+}
+
+.image-card.hidden { display: none; }
+
+/* --- Grille tiroirs --- */
+.tiroirs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.tiroir-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.tiroir-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+}
+
+.tiroir-preview {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+.tiroir-card:hover .tiroir-preview { transform: scale(1.04); }
+
+.tiroir-preview-placeholder {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background: var(--bg-primary);
+}
+
+.tiroir-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.tiroir-name { font-size: 1.1rem; font-weight: 600; }
+.tiroir-count { color: var(--text-secondary); font-size: 0.85rem; }
+
+/* --- Grille images --- */
+.images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.image-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.image-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+}
+
+.image-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.image-card:hover img { transform: scale(1.05); }
+
+/* --- Placeholder pour fichiers non-image --- */
+.media-placeholder {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: var(--bg-primary);
+    transition: transform 0.3s;
+}
+.image-card:hover .media-placeholder { transform: scale(1.05); }
+
+/* --- Lecteur audio inline --- */
+.audio-player {
+    padding: 0.75rem;
+    background: var(--bg-primary);
+}
+.audio-player audio {
+    width: 100%;
+    height: 36px;
+}
+
+/* --- Lecteur vidéo inline --- */
+.video-player {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    display: block;
+    background: #000;
+}
+
+/* --- PDF embed dans les cartes --- */
+.pdf-embed {
+    width: 100%;
+    height: 220px;
+    border: none;
+    display: block;
+    background: var(--bg-primary);
+    pointer-events: none;
+}
+
+.image-info { padding: 0.75rem; }
+
+.image-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.image-meta {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+/* --- Lightbox --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--overlay);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.lightbox.active { display: flex; }
+
+.lightbox img, .lightbox video {
+    max-width: 90vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+.lightbox-info {
+    color: white;
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+.lightbox-close:hover { opacity: 1; }
+
+.lightbox-counter {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    background: rgba(0,0,0,0.5);
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.lightbox-download {
+    position: absolute;
+    top: 1rem;
+    left: 1.5rem;
+    color: white;
+    font-size: 1.4rem;
+    text-decoration: none;
+    background: rgba(0,0,0,0.4);
+    border: none;
+    border-radius: 8px;
+    padding: 0.35rem 0.65rem;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    line-height: 1;
+}
+.lightbox-download:hover { opacity: 1; }
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 3rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    padding: 1rem;
+}
+.lightbox-nav:hover { opacity: 1; }
+.lightbox-prev { left: 1rem; }
+.lightbox-next { right: 1rem; }
+
+/* --- Bouton retour en haut --- */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, background 0.2s;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+.scroll-top-btn.visible { opacity: 1; visibility: visible; }
+.scroll-top-btn:hover { background: var(--accent-hover); }
+
+/* --- Admin --- */
+.admin-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 600px;
+    margin: 2rem auto;
+}
+.admin-panel h2 { margin-bottom: 1rem; }
+
+.admin-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.admin-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+.admin-btn:hover { background: var(--accent-hover); }
+
+.tiroirs-list { list-style: none; margin-top: 1rem; }
+.tiroirs-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .hamburger-btn { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border);
+        margin-top: 0.25rem;
+    }
+    .nav-links.open { display: flex; }
+}
+
+@media (max-width: 768px) {
+    .container { padding: 1rem; }
+    .images-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .image-card img { height: 150px; }
+    .media-placeholder { height: 150px; font-size: 3rem; }
+    .video-player { height: 150px; }
+    .pdf-embed { height: 150px; }
+    .lightbox-nav { font-size: 2rem; padding: 0.5rem; }
+}
+</style>
+    
+    
+    
+<!-- Lier le menu social -->
+  <link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+  <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+
+<!-- Lier le fichier JavaScript du menu -->
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+
+<!-- menu social -->              
+  <nav class="social-menu">
+    <ul>
+      <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+      <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+      <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+      <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+      <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+
+    </ul> 
+  </nav>
+    
+    
+</head>
+<body>
+<!-- Le menu sera injecté ici -->
+<header></header>
+    <nav>
+    <h1>📸 Galerie Photos</h1>
+    <div class="nav-right">
+        <button class="hamburger-btn" onclick="toggleHamburger()" title="Menu">☰</button>
+        <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+    </div>
+    <div class="nav-links">
+        <a href="../index.html" class="">🏠 Accueil</a>
+        <a href="tiroir_114_Animaux.html" class="">📁 114_Animaux</a>
+        <a href="tiroir_320_Animals.html" class="">📁 320_Animals</a>
+        <a href="tiroir_Baby Animals 1600-1200.html" class="">📁 Baby Animals 1600-1200</a>
+        <a href="tiroir_Bears1600-1200.html" class="">📁 Bears1600-1200</a>
+        <a href="tiroir_Big Cats1600-1200.html" class="">📁 Big Cats1600-1200</a>
+        <a href="tiroir_Birds - Exotic1600-1200.html" class="">📁 Birds - Exotic1600-1200</a>
+        <a href="tiroir_Birds - Water & Shore1600-1200.html" class="">📁 Birds - Water & Shore1600-1200</a>
+        <a href="tiroir_Birds - Wild & Songbirds1600-1200.html" class="active">📁 Birds - Wild & Songbirds1600-1200</a>
+        <a href="tiroir_Butterflies1600-1200.html" class="">📁 Butterflies1600-1200</a>
+        <a href="tiroir_Caribbean.html" class="">📁 Caribbean</a>
+        <a href="tiroir_Cheetahs.html" class="">📁 Cheetahs</a>
+        <a href="tiroir_Eagles.html" class="">📁 Eagles</a>
+        <a href="tiroir_Elephants.html" class="">📁 Elephants</a>
+        <a href="tiroir_Families.html" class="">📁 Families</a>
+        <a href="tiroir_Foxes.html" class="">📁 Foxes</a>
+        <a href="tiroir_Frogs.html" class="">📁 Frogs</a>
+        <a href="tiroir_Funny.html" class="">📁 Funny</a>
+        <a href="tiroir_Horses.html" class="">📁 Horses</a>
+        <a href="tiroir_Leopards.html" class="">📁 Leopards</a>
+        <a href="tiroir_Lions.html" class="">📁 Lions</a>
+        <a href="tiroir_North American Wildlife.html" class="">📁 North American Wildlife</a>
+        <a href="tiroir_Owls.html" class="">📁 Owls</a>
+        <a href="tiroir_Penguins.html" class="">📁 Penguins</a>
+        <a href="tiroir_Primates.html" class="">📁 Primates</a>
+        <a href="tiroir_Rabbits.html" class="">📁 Rabbits</a>
+        <a href="tiroir_Reptiles.html" class="">📁 Reptiles</a>
+        <a href="tiroir_Seals.html" class="">📁 Seals</a>
+        <a href="tiroir_Small Pets.html" class="">📁 Small Pets</a>
+        <a href="tiroir_Tigers.html" class="">📁 Tigers</a>
+        <a href="tiroir_Turtles.html" class="">📁 Turtles</a>
+        <a href="tiroir_Water Animals.html" class="">📁 Water Animals</a>
+        <a href="tiroir_Wolves.html" class="">📁 Wolves</a>
+        <a href="tiroir_Zebras.html" class="">📁 Zebras</a>
+    </div>
+</nav>
+    <div class="container">
+        
+    <h1 class="page-title">📁 Birds - Wild & Songbirds1600-1200</h1>
+    <p class="page-subtitle">47 images</p>
+
+    <div class="search-wrapper">
+        <input type="search" id="search-input" class="search-input"
+               placeholder="🔍 Rechercher une image...">
+        <span id="search-count" class="search-count"></span>
+    </div>
+
+    <div class="images-grid">
+        
+        <div class="image-card" onclick="openLightbox(imageData, 0)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/African Crowned Crane, Masai Mara, Kenya_jpg.jpg" alt="African Crowned Crane, Masai Mara, Kenya.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">African Crowned Crane, Masai Mara, Kenya.jpg</div>
+                <div class="image-meta">373.9 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 1)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/American Gold Finch Family_jpg.jpg" alt="American Gold Finch Family.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">American Gold Finch Family.jpg</div>
+                <div class="image-meta">346.5 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 2)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/American Goldfinch_jpg.jpg" alt="American Goldfinch.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">American Goldfinch.jpg</div>
+                <div class="image-meta">238.8 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 3)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/American Robin, Louisville, Kentucky_jpg.jpg" alt="American Robin, Louisville, Kentucky.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">American Robin, Louisville, Kentucky.jpg</div>
+                <div class="image-meta">161.0 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 4)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/American Robin_jpg.jpg" alt="American Robin.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">American Robin.jpg</div>
+                <div class="image-meta">242.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 5)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Augur Buzzard_jpg.jpg" alt="Augur Buzzard.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Augur Buzzard.jpg</div>
+                <div class="image-meta">203.6 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 6)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Blue Jay_jpg.jpg" alt="Blue Jay.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Blue Jay.jpg</div>
+                <div class="image-meta">243.5 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 7)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Cardinal Among Pear Tree Blossoms_jpg.jpg" alt="Cardinal Among Pear Tree Blossoms.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Cardinal Among Pear Tree Blossoms.jpg</div>
+                <div class="image-meta">241.3 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 8)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Cardinal_jpg.jpg" alt="Cardinal.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Cardinal.jpg</div>
+                <div class="image-meta">263.8 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 9)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Carolina Wren_jpg.jpg" alt="Carolina Wren.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Carolina Wren.jpg</div>
+                <div class="image-meta">152.1 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 10)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Cedar Waxwing_jpg.jpg" alt="Cedar Waxwing.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Cedar Waxwing.jpg</div>
+                <div class="image-meta">267.3 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 11)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Crossbill Feeding on Fir Cones_jpg.jpg" alt="Crossbill Feeding on Fir Cones.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Crossbill Feeding on Fir Cones.jpg</div>
+                <div class="image-meta">318.9 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 12)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Dark-Eyed Junco_jpg.jpg" alt="Dark-Eyed Junco.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Dark-Eyed Junco.jpg</div>
+                <div class="image-meta">429.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 13)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Female Northern Cardinal Among Hawthorn Berries_jpg.jpg" alt="Female Northern Cardinal Among Hawthorn Berries.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Female Northern Cardinal Among Hawthorn Berries.jpg</div>
+                <div class="image-meta">194.9 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 14)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Female Northern Cardinal on a Snowy Pine_jpg.jpg" alt="Female Northern Cardinal on a Snowy Pine.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Female Northern Cardinal on a Snowy Pine.jpg</div>
+                <div class="image-meta">294.5 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 15)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Gila Woodpecker_jpg.jpg" alt="Gila Woodpecker.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Gila Woodpecker.jpg</div>
+                <div class="image-meta">156.9 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 16)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Green Jay_jpg.jpg" alt="Green Jay.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Green Jay.jpg</div>
+                <div class="image-meta">256.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 17)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Green Jays, Texas_jpg.jpg" alt="Green Jays, Texas.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Green Jays, Texas.jpg</div>
+                <div class="image-meta">331.5 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 18)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Harris' Hawk, Arizona_jpg.jpg" alt="Harris' Hawk, Arizona.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Harris' Hawk, Arizona.jpg</div>
+                <div class="image-meta">400.1 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 19)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Indigo Bunting_jpg.jpg" alt="Indigo Bunting.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Indigo Bunting.jpg</div>
+                <div class="image-meta">206.4 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 20)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Jackal Buzzard in Flight_jpg.jpg" alt="Jackal Buzzard in Flight.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Jackal Buzzard in Flight.jpg</div>
+                <div class="image-meta">275.9 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 21)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Lilac Breasted Roller, Africa_jpg.jpg" alt="Lilac Breasted Roller, Africa.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Lilac Breasted Roller, Africa.jpg</div>
+                <div class="image-meta">223.3 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 22)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Lincoln's Sparrow_jpg.jpg" alt="Lincoln's Sparrow.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Lincoln's Sparrow.jpg</div>
+                <div class="image-meta">342.6 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 23)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Malachite Kingfisher, Lake Nakuru National Park, Kenya_jpg.jpg" alt="Malachite Kingfisher, Lake Nakuru National Park, Kenya.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Malachite Kingfisher, Lake Nakuru National Park, Kenya.jpg</div>
+                <div class="image-meta">150.1 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 24)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Male American Goldfinch_jpg.jpg" alt="Male American Goldfinch.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Male American Goldfinch.jpg</div>
+                <div class="image-meta">203.1 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 25)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Male Indigo Bunting_jpg.jpg" alt="Male Indigo Bunting.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Male Indigo Bunting.jpg</div>
+                <div class="image-meta">336.1 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 26)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Male Magnolia Warbler_jpg.jpg" alt="Male Magnolia Warbler.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Male Magnolia Warbler.jpg</div>
+                <div class="image-meta">310.2 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 27)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Male Northern Cardinal_jpg.jpg" alt="Male Northern Cardinal.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Male Northern Cardinal.jpg</div>
+                <div class="image-meta">211.0 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 28)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Male Painted Bunting, Everglades National Park, Florida_jpg.jpg" alt="Male Painted Bunting, Everglades National Park, Florida.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Male Painted Bunting, Everglades National Park, Florida.jpg</div>
+                <div class="image-meta">139.4 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 29)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Male Palm Warbler_jpg.jpg" alt="Male Palm Warbler.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Male Palm Warbler.jpg</div>
+                <div class="image-meta">261.9 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 30)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Male Ruby-Throated Hummingbird_jpg.jpg" alt="Male Ruby-Throated Hummingbird.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Male Ruby-Throated Hummingbird.jpg</div>
+                <div class="image-meta">205.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 31)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Male Rufous-Sided Towhee_jpg.jpg" alt="Male Rufous-Sided Towhee.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Male Rufous-Sided Towhee.jpg</div>
+                <div class="image-meta">273.4 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 32)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Mourning Dove_jpg.jpg" alt="Mourning Dove.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Mourning Dove.jpg</div>
+                <div class="image-meta">339.8 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 33)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Northern Cardinal_jpg.jpg" alt="Northern Cardinal.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Northern Cardinal.jpg</div>
+                <div class="image-meta">250.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 34)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Orange Cheeked Waxbill_jpg.jpg" alt="Orange Cheeked Waxbill.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Orange Cheeked Waxbill.jpg</div>
+                <div class="image-meta">296.5 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 35)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Osprey, Finland_jpg.jpg" alt="Osprey, Finland.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Osprey, Finland.jpg</div>
+                <div class="image-meta">375.1 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 36)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Pair of Mourning Doves_jpg.jpg" alt="Pair of Mourning Doves.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Pair of Mourning Doves.jpg</div>
+                <div class="image-meta">175.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 37)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Plumbeous Vireo Mother With Hungry Chicks, White Mountains, Arizona_jpg.jpg" alt="Plumbeous Vireo Mother With Hungry Chicks, White Mountains, Arizona.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Plumbeous Vireo Mother With Hungry Chicks, White Mountains, Arizona.jpg</div>
+                <div class="image-meta">324.3 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 38)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Purple-Throated Mountain-Gem, Costa Rica_jpg.jpg" alt="Purple-Throated Mountain-Gem, Costa Rica.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Purple-Throated Mountain-Gem, Costa Rica.jpg</div>
+                <div class="image-meta">273.9 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 39)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Red-Crested Cardinal, Pantanal, Brazil_jpg.jpg" alt="Red-Crested Cardinal, Pantanal, Brazil.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Red-Crested Cardinal, Pantanal, Brazil.jpg</div>
+                <div class="image-meta">314.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 40)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Rufous Hummingbird_jpg.jpg" alt="Rufous Hummingbird.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Rufous Hummingbird.jpg</div>
+                <div class="image-meta">172.5 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 41)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Swallow's Nest_jpg.jpg" alt="Swallow's Nest.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Swallow's Nest.jpg</div>
+                <div class="image-meta">334.1 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 42)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/The Colors of Pride, Proud Peacock_jpg.jpg" alt="The Colors of Pride, Proud Peacock.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">The Colors of Pride, Proud Peacock.jpg</div>
+                <div class="image-meta">635.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 43)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Tufted Titmouse_jpg.jpg" alt="Tufted Titmouse.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Tufted Titmouse.jpg</div>
+                <div class="image-meta">215.8 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 44)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/Western Bluebird_jpg.jpg" alt="Western Bluebird.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">Western Bluebird.jpg</div>
+                <div class="image-meta">231.7 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 45)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/White-Crowned Sparrow_jpg.jpg" alt="White-Crowned Sparrow.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">White-Crowned Sparrow.jpg</div>
+                <div class="image-meta">290.8 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div class="image-card" onclick="openLightbox(imageData, 46)">
+            <img src="../thumbnails/Birds - Wild & Songbirds1600-1200/White-Throated Sparrow_jpg.jpg" alt="White-Throated Sparrow.jpg" loading="lazy">
+            <div class="image-info">
+                <div class="image-name">White-Throated Sparrow.jpg</div>
+                <div class="image-meta">162.6 Ko — 1600 × 1200</div>
+            </div>
+        </div>
+        <div id="no-results" class="no-results">Aucune image trouvée. 🔍</div>
+    </div>
+
+    <script>
+        const imageData = [{"src": "../Images/Birds - Wild & Songbirds1600-1200/African Crowned Crane, Masai Mara, Kenya.jpg", "name": "African Crowned Crane, Masai Mara, Kenya.jpg", "size": "373.9 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/African Crowned Crane, Masai Mara, Kenya.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/American Gold Finch Family.jpg", "name": "American Gold Finch Family.jpg", "size": "346.5 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/American Gold Finch Family.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/American Goldfinch.jpg", "name": "American Goldfinch.jpg", "size": "238.8 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/American Goldfinch.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/American Robin, Louisville, Kentucky.jpg", "name": "American Robin, Louisville, Kentucky.jpg", "size": "161.0 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/American Robin, Louisville, Kentucky.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/American Robin.jpg", "name": "American Robin.jpg", "size": "242.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/American Robin.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Augur Buzzard.jpg", "name": "Augur Buzzard.jpg", "size": "203.6 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Augur Buzzard.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Blue Jay.jpg", "name": "Blue Jay.jpg", "size": "243.5 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Blue Jay.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Cardinal Among Pear Tree Blossoms.jpg", "name": "Cardinal Among Pear Tree Blossoms.jpg", "size": "241.3 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Cardinal Among Pear Tree Blossoms.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Cardinal.jpg", "name": "Cardinal.jpg", "size": "263.8 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Cardinal.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Carolina Wren.jpg", "name": "Carolina Wren.jpg", "size": "152.1 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Carolina Wren.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Cedar Waxwing.jpg", "name": "Cedar Waxwing.jpg", "size": "267.3 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Cedar Waxwing.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Crossbill Feeding on Fir Cones.jpg", "name": "Crossbill Feeding on Fir Cones.jpg", "size": "318.9 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Crossbill Feeding on Fir Cones.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Dark-Eyed Junco.jpg", "name": "Dark-Eyed Junco.jpg", "size": "429.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Dark-Eyed Junco.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Female Northern Cardinal Among Hawthorn Berries.jpg", "name": "Female Northern Cardinal Among Hawthorn Berries.jpg", "size": "194.9 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Female Northern Cardinal Among Hawthorn Berries.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Female Northern Cardinal on a Snowy Pine.jpg", "name": "Female Northern Cardinal on a Snowy Pine.jpg", "size": "294.5 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Female Northern Cardinal on a Snowy Pine.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Gila Woodpecker.jpg", "name": "Gila Woodpecker.jpg", "size": "156.9 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Gila Woodpecker.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Green Jay.jpg", "name": "Green Jay.jpg", "size": "256.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Green Jay.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Green Jays, Texas.jpg", "name": "Green Jays, Texas.jpg", "size": "331.5 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Green Jays, Texas.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Harris' Hawk, Arizona.jpg", "name": "Harris' Hawk, Arizona.jpg", "size": "400.1 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Harris' Hawk, Arizona.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Indigo Bunting.jpg", "name": "Indigo Bunting.jpg", "size": "206.4 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Indigo Bunting.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Jackal Buzzard in Flight.jpg", "name": "Jackal Buzzard in Flight.jpg", "size": "275.9 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Jackal Buzzard in Flight.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Lilac Breasted Roller, Africa.jpg", "name": "Lilac Breasted Roller, Africa.jpg", "size": "223.3 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Lilac Breasted Roller, Africa.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Lincoln's Sparrow.jpg", "name": "Lincoln's Sparrow.jpg", "size": "342.6 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Lincoln's Sparrow.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Malachite Kingfisher, Lake Nakuru National Park, Kenya.jpg", "name": "Malachite Kingfisher, Lake Nakuru National Park, Kenya.jpg", "size": "150.1 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Malachite Kingfisher, Lake Nakuru National Park, Kenya.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Male American Goldfinch.jpg", "name": "Male American Goldfinch.jpg", "size": "203.1 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Male American Goldfinch.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Male Indigo Bunting.jpg", "name": "Male Indigo Bunting.jpg", "size": "336.1 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Male Indigo Bunting.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Male Magnolia Warbler.jpg", "name": "Male Magnolia Warbler.jpg", "size": "310.2 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Male Magnolia Warbler.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Male Northern Cardinal.jpg", "name": "Male Northern Cardinal.jpg", "size": "211.0 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Male Northern Cardinal.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Male Painted Bunting, Everglades National Park, Florida.jpg", "name": "Male Painted Bunting, Everglades National Park, Florida.jpg", "size": "139.4 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Male Painted Bunting, Everglades National Park, Florida.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Male Palm Warbler.jpg", "name": "Male Palm Warbler.jpg", "size": "261.9 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Male Palm Warbler.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Male Ruby-Throated Hummingbird.jpg", "name": "Male Ruby-Throated Hummingbird.jpg", "size": "205.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Male Ruby-Throated Hummingbird.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Male Rufous-Sided Towhee.jpg", "name": "Male Rufous-Sided Towhee.jpg", "size": "273.4 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Male Rufous-Sided Towhee.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Mourning Dove.jpg", "name": "Mourning Dove.jpg", "size": "339.8 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Mourning Dove.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Northern Cardinal.jpg", "name": "Northern Cardinal.jpg", "size": "250.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Northern Cardinal.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Orange Cheeked Waxbill.jpg", "name": "Orange Cheeked Waxbill.jpg", "size": "296.5 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Orange Cheeked Waxbill.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Osprey, Finland.jpg", "name": "Osprey, Finland.jpg", "size": "375.1 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Osprey, Finland.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Pair of Mourning Doves.jpg", "name": "Pair of Mourning Doves.jpg", "size": "175.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Pair of Mourning Doves.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Plumbeous Vireo Mother With Hungry Chicks, White Mountains, Arizona.jpg", "name": "Plumbeous Vireo Mother With Hungry Chicks, White Mountains, Arizona.jpg", "size": "324.3 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Plumbeous Vireo Mother With Hungry Chicks, White Mountains, Arizona.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Purple-Throated Mountain-Gem, Costa Rica.jpg", "name": "Purple-Throated Mountain-Gem, Costa Rica.jpg", "size": "273.9 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Purple-Throated Mountain-Gem, Costa Rica.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Red-Crested Cardinal, Pantanal, Brazil.jpg", "name": "Red-Crested Cardinal, Pantanal, Brazil.jpg", "size": "314.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Red-Crested Cardinal, Pantanal, Brazil.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Rufous Hummingbird.jpg", "name": "Rufous Hummingbird.jpg", "size": "172.5 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Rufous Hummingbird.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Swallow's Nest.jpg", "name": "Swallow's Nest.jpg", "size": "334.1 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Swallow's Nest.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/The Colors of Pride, Proud Peacock.jpg", "name": "The Colors of Pride, Proud Peacock.jpg", "size": "635.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/The Colors of Pride, Proud Peacock.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Tufted Titmouse.jpg", "name": "Tufted Titmouse.jpg", "size": "215.8 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Tufted Titmouse.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/Western Bluebird.jpg", "name": "Western Bluebird.jpg", "size": "231.7 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/Western Bluebird.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/White-Crowned Sparrow.jpg", "name": "White-Crowned Sparrow.jpg", "size": "290.8 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/White-Crowned Sparrow.jpg"}, {"src": "../Images/Birds - Wild & Songbirds1600-1200/White-Throated Sparrow.jpg", "name": "White-Throated Sparrow.jpg", "size": "162.6 Ko", "dimensions": "1600 × 1200", "type": "image", "download": "../Images/Birds - Wild & Songbirds1600-1200/White-Throated Sparrow.jpg"}];
+    </script>
+    </div>
+    <div id="lightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" title="Fermer">&times;</button>
+    <div id="lb-counter" class="lightbox-counter">1 / 1</div>
+    <a id="lb-download" class="lightbox-download" href="#" download title="Télécharger">&#11015;</a>
+    <button class="lightbox-nav lightbox-prev" onclick="prevImage()" title="Image précédente">&#10094;</button>
+    <img id="lb-img" src="" alt="Image agrandie">
+    <video id="lb-video" controls autoplay style="display:none;max-width:90vw;max-height:80vh;object-fit:contain;border-radius:8px;box-shadow:0 0 40px rgba(0,0,0,0.5)"></video>
+    <audio id="lb-audio" controls style="display:none;margin-top:1rem"></audio>
+    <iframe id="lb-pdf" src="" style="display:none;width:90vw;height:85vh;border:none;border-radius:8px;background:#fff"></iframe>
+    <div id="lb-info" class="lightbox-info"></div>
+    <button class="lightbox-nav lightbox-next" onclick="nextImage()" title="Image suivante">&#10095;</button>
+</div>
+    <button id="scroll-top-btn" class="scroll-top-btn" onclick="scrollToTop()" title="Retour en haut">↑</button>
+    <script>
+// --- Thème sombre/clair ---
+function toggleTheme() {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    document.querySelector('.theme-toggle').textContent = next === 'light' ? '🌙' : '☀️';
+}
+
+(function() {
+    const saved = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+    const btn = document.querySelector('.theme-toggle');
+    if (btn) btn.textContent = saved === 'light' ? '🌙' : '☀️';
+})();
+
+// --- Menu hamburger ---
+function toggleHamburger() {
+    document.querySelector('.nav-links').classList.toggle('open');
+}
+
+// --- Lightbox ---
+let currentImages = [];
+let currentIndex = 0;
+
+function openLightbox(images, index) {
+    currentImages = images;
+    currentIndex = index;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+    var vid = document.getElementById('lb-video');
+    if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+    var aud = document.getElementById('lb-audio');
+    if (aud) { aud.pause(); }
+    var pdf = document.getElementById('lb-pdf');
+    if (pdf) { pdf.src = ''; }
+}
+
+function updateLightbox() {
+    var item = currentImages[currentIndex];
+    var lbImg = document.getElementById('lb-img');
+    var lbVideo = document.getElementById('lb-video');
+    var lbAudio = document.getElementById('lb-audio');
+    var lbPdf = document.getElementById('lb-pdf');
+
+    // Cacher tous les éléments média
+    if (lbImg) lbImg.style.display = 'none';
+    if (lbVideo) { lbVideo.style.display = 'none'; lbVideo.pause(); }
+    if (lbAudio) { lbAudio.style.display = 'none'; lbAudio.pause(); }
+    if (lbPdf) { lbPdf.style.display = 'none'; lbPdf.src = ''; }
+
+    var t = item.type || 'image';
+    if (t === 'video') {
+        if (lbVideo) {
+            lbVideo.src = item.src;
+            lbVideo.style.display = 'block';
+            lbVideo.play();
+        }
+    } else if (t === 'audio') {
+        if (lbAudio) { lbAudio.src = item.src; lbAudio.style.display = 'block'; }
+        if (lbImg) {
+            if (item.cover) {
+                lbImg.src = item.cover;
+            } else {
+                lbImg.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="80">🎵</text></svg>');
+            }
+            lbImg.style.display = 'block';
+        }
+    } else if (t === 'pdf') {
+        if (lbPdf) {
+            lbPdf.src = item.src;
+            lbPdf.style.display = 'block';
+        }
+    } else {
+        if (lbImg) { lbImg.src = item.src; lbImg.style.display = 'block'; }
+    }
+
+    document.getElementById('lb-info').textContent =
+        item.name + ' — ' + item.size + ' — ' + item.dimensions;
+    // Compteur
+    var counter = document.getElementById('lb-counter');
+    if (counter) counter.textContent = (currentIndex + 1) + ' / ' + currentImages.length;
+    // Bouton téléchargement (utiliser download si dispo, sinon src)
+    var dl = document.getElementById('lb-download');
+    if (dl) { dl.href = item.download || item.src; dl.download = item.name; }
+}
+
+function prevImage() {
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    updateLightbox();
+}
+
+function nextImage() {
+    currentIndex = (currentIndex + 1) % currentImages.length;
+    updateLightbox();
+}
+
+// Clavier
+document.addEventListener('keydown', function(e) {
+    const lb = document.getElementById('lightbox');
+    if (!lb || !lb.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') prevImage();
+    if (e.key === 'ArrowRight') nextImage();
+});
+
+// Swipe tactile
+let touchStartX = 0, touchStartY = 0;
+document.addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+}, { passive: true });
+document.addEventListener('touchend', function(e) {
+    const lb = document.getElementById('lightbox');
+    if (!lb || !lb.classList.contains('active')) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+        dx < 0 ? nextImage() : prevImage();
+    }
+}, { passive: true });
+
+// --- Recherche ---
+function initSearch() {
+    const input = document.getElementById('search-input');
+    const countEl = document.getElementById('search-count');
+    const noResults = document.getElementById('no-results');
+    if (!input) return;
+    const cards = Array.from(document.querySelectorAll('.image-card'));
+    input.addEventListener('input', function() {
+        const q = this.value.toLowerCase().trim();
+        let visible = 0;
+        cards.forEach(function(card) {
+            const nameEl = card.querySelector('.image-name');
+            const name = nameEl ? nameEl.textContent.toLowerCase() : '';
+            const show = !q || name.includes(q);
+            card.classList.toggle('hidden', !show);
+            if (show) visible++;
+        });
+        if (countEl) countEl.textContent = q ? visible + ' résultat(s) sur ' + cards.length : '';
+        if (noResults) noResults.style.display = (q && visible === 0) ? 'block' : 'none';
+    });
+}
+document.addEventListener('DOMContentLoaded', initSearch);
+
+// --- Retour en haut ---
+window.addEventListener('scroll', function() {
+    const btn = document.getElementById('scroll-top-btn');
+    if (btn) btn.classList.toggle('visible', window.scrollY > 500);
+});
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// --- Admin ---
+async function sha256(message) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(message);
+    const hash = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function checkAdminAsync() {
+    const input = document.getElementById('admin-pass');
+    if (!input) return;
+    sha256(input.value).then(function(hash) {
+        if (hash === '5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8') {
+            document.getElementById('admin-locked').style.display = 'none';
+            document.getElementById('admin-content').style.display = 'block';
+        } else {
+            alert('Mot de passe incorrect');
+        }
+    });
+}
+</script>
+</body>
+</html>
